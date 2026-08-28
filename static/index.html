@@ -20,7 +20,7 @@
     <!-- Chart.js as alternative -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=2.0">
+    <link rel="stylesheet" href="/static/css/style.css?v=3.0">
 </head>
 
 <body>
@@ -73,6 +73,42 @@
             <div class="page-header">
                 <h1>Market Dashboard</h1>
                 <p>Real-time insights from the Indian stock market</p>
+            </div>
+
+            <!-- Live Market Indices Box -->
+            <div class="market-indices-container">
+                <div class="indices-header">
+                    <div class="indices-title">
+                        <i class="fas fa-chart-line text-success"></i> Live Market Indices
+                    </div>
+                    <div class="indices-status">
+                    </div>
+                </div>
+                <div class="market-indices-body">
+                    <div class="indices-grid">
+
+                        <!-- Nifty 50 -->
+                        <div class="index-card" id="idx-nifty50">
+                            <div class="index-name">Nifty 50</div>
+                            <div class="index-price" id="idx-nifty50-price">--</div>
+                            <div class="index-change" id="idx-nifty50-change">--</div>
+                        </div>
+
+                        <!-- Nifty Bank -->
+                        <div class="index-card" id="idx-banknifty">
+                            <div class="index-name">Nifty Bank</div>
+                            <div class="index-price" id="idx-banknifty-price">--</div>
+                            <div class="index-change" id="idx-banknifty-change">--</div>
+                        </div>
+
+                        <!-- Sensex -->
+                        <div class="index-card" id="idx-sensex">
+                            <div class="index-name">Sensex</div>
+                            <div class="index-price" id="idx-sensex-price">--</div>
+                            <div class="index-change" id="idx-sensex-change">--</div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Stats Cards -->
@@ -505,7 +541,7 @@
         </div>
     </div>
 
-    <script src="js/app.js?v=2.0"></script>
+    <script src="/static/js/app.js?v=3.0"></script>
 </body>
 
 </html>

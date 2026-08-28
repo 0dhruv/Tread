@@ -1273,3 +1273,71 @@ p {
     font-weight: 600;
     color: var(--text-primary);
 }
+
+/* ============== Live Market Indices Box ============== */
+.market-indices-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.indices-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.indices-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.indices-status {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.indices-cards {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+}
+
+.index-card {
+    flex: 1;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.index-name {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.index-value, .index-change {
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .indices-cards {
+        flex-direction: column;
+    }
+}

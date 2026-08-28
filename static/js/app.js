@@ -975,7 +975,49 @@ document.addEventListener('DOMContentLoaded', () => {
             hideTradeSearchResults();
         }
     });
+
+    initIndicesWebSocket();
 });
+
+function initIndicesWebSocket() {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${protocol}//${window.location.host}/api/realtime/indices/ws`;
+    
+    const ws = new WebSocket(wsUrl);
+    
+    ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        
+        let prefix = "";
+        const indexName = data.index.toUpperCase();
+         if (indexName === "NIFTY" || indexName.includes("NIFTY 50")) {
+            prefix = "idx-nifty50";
+        } else if (indexName.includes("NIFTY BANK") || indexName.includes("BANKNIFTY")) {
+            prefix = "idx-banknifty";
+        } else if (indexName.includes("SENSEX")) {
+            prefix = "idx-sensex";
+        }
+        
+        if (prefix) {
+            const priceEl = document.getElementById(`${prefix}-price`);
+            const changeEl = document.getElementById(`${prefix}-change`);
+            
+            if (priceEl && changeEl) {
+                priceEl.textContent = data.price.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+                
+                const sign = data.change >= 0 ? "+" : "";
+                const cssClass = data.change >= 0 ? "text-success" : "text-danger";
+                
+                changeEl.textContent = `${sign}${data.change} (${sign}${data.change_percent}%)`;
+                changeEl.className = `index-change ${cssClass}`;
+            }
+        }
+    };
+    
+    ws.onclose = () => {
+        setTimeout(initIndicesWebSocket, 3000); 
+    };
+}
 
 // ============== Global Functions ==============
 

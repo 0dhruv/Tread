@@ -4,10 +4,11 @@ Configures API routes, middleware, and startup/shutdown events.
 """
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 import logging
+import subprocess
 import sys
 
 from app.config import settings
@@ -47,12 +48,15 @@ async def lifespan(app: FastAPI):
     if not get_db_health():
         logger.warning("Database health check failed")
     
+    live_data_process = subprocess.Popen([sys.executable, "LiveData.py"])
+    
     logger.info("Application startup complete")
     
     yield
     
     # Shutdown
     logger.info("Shutting down application...")
+    live_data_process.terminate()
     
     # Cleanup resources
     from app.services.market_data_collector import get_collector
@@ -124,10 +128,16 @@ async def global_exception_handler(request: Request, exc: Exception):
     )
 
 
-# Health check endpoints
-@app.get("/", tags=["Health"])
+# Serve frontend at root
+@app.get("/", tags=["UI"])
 async def root():
-    """Root endpoint - API information"""
+    """Root endpoint - Serve frontend"""
+    return FileResponse("static/index.html")
+
+
+@app.get("/api/info", tags=["Health"])
+async def api_info():
+    """API information endpoint"""
     return {
         "name": "Indian Stock Trading Platform API",
         "version": "1.0.0",
